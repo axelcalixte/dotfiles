@@ -5,6 +5,7 @@ vim.pack.add({
 
 -- bojnour
 
+
 require("gitsigns").setup({
    on_attach = function()
       local map = require("utils").map
