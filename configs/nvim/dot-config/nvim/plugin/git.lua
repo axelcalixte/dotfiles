@@ -3,6 +3,8 @@ vim.pack.add({
    "https://github.com/lewis6991/gitsigns.nvim",
 })
 
+-- bojnour
+
 require("gitsigns").setup({
    on_attach = function()
       local map = require("utils").map
@@ -15,6 +17,8 @@ require("gitsigns").setup({
             gitsigns.preview_hunk()
          end
       end)
+
+      -- here as well
 
       map('n', '[g', function()
          if vim.wo.diff then
