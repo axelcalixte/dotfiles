@@ -4,11 +4,12 @@ vim.pack.add({
 })
 
 -- bojnour
+-- hello
 
 
 require("gitsigns").setup({
    on_attach = function()
-      local map = require("utils").map
+      local mapppp = require("utils").map
       local gitsigns = require "gitsigns"
       map('n', ']g', function()
          if vim.wo.diff then
