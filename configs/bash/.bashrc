@@ -74,7 +74,7 @@ esac
 
 # enable color support of ls and also add handy aliases
 if [ -x /usr/bin/dircolors ]; then
-    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
+    # test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
     alias ls='ls --color=auto'
     #alias dir='dir --color=auto'
     #alias vdir='vdir --color=auto'
@@ -84,53 +84,32 @@ if [ -x /usr/bin/dircolors ]; then
     #alias egrep='egrep --color=auto'
 fi
 
-# colored GCC warnings and errors
-#export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
-
-# some more ls aliases
-#alias ll='ls -l'
-#alias la='ls -A'
-#alias l='ls -CF'
-
-# Alias definitions.
-# You may want to put all your additions into a separate file like
-# ~/.bash_aliases, instead of adding them here directly.
-# See /usr/share/doc/bash-doc/examples in the bash-doc package.
-
-if [ -f ~/.bash_aliases ]; then
-    . ~/.bash_aliases
-fi
-
-# enable programmable completion features (you don't need to enable
-# this, if it's already enabled in /etc/bash.bashrc and /etc/profile
-# sources /etc/bash.bashrc).
-if ! shopt -oq posix; then
-  if [ -f /usr/share/bash-completion/bash_completion ]; then
-    . /usr/share/bash-completion/bash_completion
-  elif [ -f /etc/bash_completion ]; then
-    . /etc/bash_completion
-  fi
-fi
-
 function projects {
-    cd $(fd -td . ~/Documents/projects | fzf)
+    cd $(fd -td . ~/Documents/projects | fzf --reverse)
 }
 
-gco() {
-  local branch
+function gco {
   if [ "$1" = "-" ]; then
     git checkout -
   else
-    branch=$(git branch | fzf --reverse --exact)
+    local branch=$(git branch | fzf --reverse)
     if [ -n "$branch" ]; then
-      git checkout "${branch#* }"
+      git checkout "${branch##* }"
     fi
   fi
 }
 
+# Inside a container, use the host podman instead
+# I don't need https://distrobox.it/useful_tips/#using-podman-inside-a-distrobox
+# while the podman version of debian is recent enough
+function podman {
+    [ -n "${CONTAINER_ID}" ] \
+        && distrobox-host-exec /usr/bin/podman "$@" \
+        || /usr/bin/podman "$@"
+}
 
 # eval ${fnm env} -- to go back to fnm,pnpm packages instead of using deno
-source $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh
-
-command -v starship ?>/dev/null && eval $(starship init bash)
+# [ -d "$HOME/.nix-profile" ] && \
+  # source $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh
+# command -v starship ?>/dev/null && eval $(starship init bash)
 

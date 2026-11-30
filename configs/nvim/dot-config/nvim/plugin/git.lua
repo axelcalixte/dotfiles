@@ -3,31 +3,25 @@ vim.pack.add({
    "https://github.com/lewis6991/gitsigns.nvim",
 })
 
--- bojnour
--- hello
-
-
 require("gitsigns").setup({
    on_attach = function()
-      local mapppp = require("utils").map
+      local map = require("utils").map
       local gitsigns = require "gitsigns"
       map('n', ']g', function()
          if vim.wo.diff then
             vim.cmd.normal({ ']g', bang = true })
          else
             gitsigns.nav_hunk('next')
-            gitsigns.preview_hunk()
+            gitsigns.preview_hunk_inline()
          end
       end)
-
-      -- here as well
 
       map('n', '[g', function()
          if vim.wo.diff then
             vim.cmd.normal({ '[g', bang = true })
          else
             gitsigns.nav_hunk('prev')
-            gitsigns.preview_hunk()
+            gitsigns.preview_hunk_inline()
          end
       end)
 
@@ -44,5 +38,3 @@ require("gitsigns").setup({
       map('n', '<leader>gd', gitsigns.diffthis)
    end
 })
-
-
