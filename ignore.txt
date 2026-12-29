@@ -1,0 +1,41 @@
+# What ./status.sh must not suggest adding to the repo: kind/name, * allowed.
+# Most of these are written by the desktop or by the programs themselves.
+# gh can hold the GitHub login: never add it, this repo is public.
+configs/gh
+configs/astro
+configs/autostart
+configs/background
+configs/BraveSoftware
+configs/chromium
+configs/containers
+configs/dconf
+configs/evolution
+configs/gnome-*
+configs/go
+configs/goa-*
+configs/google-chrome
+configs/gtk-*
+configs/ibus
+configs/microsoft-edge
+configs/mimeapps.list
+configs/monitors.xml*
+configs/mozilla
+configs/nautilus
+configs/org.gnome.*
+configs/Proton Pass
+configs/pulse
+configs/systemd
+configs/t3code*
+configs/toolbox
+configs/user-dirs.*
+configs/uv
+configs/vivaldi
+configs/yelp
+programs/distrobox*
+configs/glib-2.0
+configs/google-chrome-for-testing
+configs/menus
+configs/slippi*
+configs/Slippi*
+node/@pnpm/exe
+scripts/distrobox*

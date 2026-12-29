@@ -16,4 +16,7 @@ They are safe to run again.
     ./setup/udev.sh       # needs sudo, home only
     ./setup/tailscale.sh  # needs sudo, home only
 
+`./status.sh`, at the root of the repo, shows which ones are applied. A new script needs
+its own check there.
+
 `gnome.ini` only goes one way: changes made in Settings are not written back to it.

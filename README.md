@@ -23,7 +23,11 @@ what this computer needs from `setup/`.
 
 ## Update
 
+    ./status.sh           # what this computer has, and what it is missing
     ./install.sh          # every program, or only some: ./install.sh nnn fd
     ./setup/node.sh       # the scripts of setup/ update with a new run
+
+`status.sh` also lists what is only on this computer and could be added to the repo.
+`ignore.txt` has what it must not suggest.
 
 `Containerfile` and `rsync-filters.txt` are kept as references.
