@@ -11,7 +11,6 @@ RUN zypper --non-interactive install --no-recommends \
     git \
     neovim \
     kitty kitty-shell-integration kitty-terminfo \
-    starship \
     fnm \
     maven \
     java-25-openjdk \

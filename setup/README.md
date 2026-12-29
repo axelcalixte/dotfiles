@@ -7,6 +7,7 @@ They are safe to run again.
     ./setup/fonts.sh      # CommitMono and the Nerd Fonts symbols
     ./setup/node.sh       # Node, pnpm and npm tools, needs fnm from install.sh
     ./setup/ansible.sh    # needs uv from install.sh
+    ./setup/distrobox.sh  # only if Toolbx is not enough, for the Containerfile
     ./setup/claude.sh     # Claude Code
     ./setup/flatpaks.sh   # apps of flatpaks.txt
     ./setup/appimages.sh  # apps of appimages.txt, needs Gear Lever from flatpaks.sh
