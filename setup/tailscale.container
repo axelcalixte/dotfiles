@@ -1,0 +1,27 @@
+# Installed by tailscale.sh. Runs as root on the host's network, so the VPN is
+# for the whole machine.
+[Unit]
+Description=Tailscale
+
+[Container]
+Image=docker.io/tailscale/tailscale:stable
+ContainerName=tailscale
+Exec=tailscaled --statedir=/var/lib/tailscale
+Volume=tailscale:/var/lib/tailscale
+Network=host
+AddDevice=/dev/net/tun
+AddCapability=NET_ADMIN NET_RAW
+# SELinux keeps labelled containers away from /dev/net/tun
+SecurityLabelDisable=true
+# Fedora uses nftables, the image defaults to iptables
+Environment=TS_DEBUG_FIREWALL_MODE=nftables
+Notify=true
+AutoUpdate=registry
+
+[Service]
+Restart=always
+# The first start downloads the image
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

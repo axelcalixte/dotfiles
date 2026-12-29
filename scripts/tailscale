@@ -1,0 +1,3 @@
+#!/bin/sh
+# Tailscale runs in a container, see setup/tailscale.sh
+exec sudo podman exec tailscale tailscale "$@"

@@ -4,5 +4,6 @@ Things to apply to a new machine. Run each one by hand, `install.sh` never does.
 They are safe to run again.
 
     ./setup/node.sh       # Node, pnpm and npm tools, needs fnm from install.sh
+    ./setup/tailscale.sh  # needs sudo, home only
 
 `gnome.ini` only goes one way: changes made in Settings are not written back to it.
