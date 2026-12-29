@@ -1,0 +1,5 @@
+# One AppImage per line, installed by appimages.sh: name = GitHub repo, or direct link.
+# The name is the one Gear Lever shows.
+T3 Code = pingdotgg/t3code
+Slippi Launcher = project-slippi/slippi-launcher
+Brawl Online = https://brawlonline.net/downloads/BrawlOnline.AppImage
