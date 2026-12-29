@@ -3,6 +3,7 @@
 Things to apply to a new machine. Run each one by hand, `install.sh` never does.
 They are safe to run again.
 
+    ./setup/gnome.sh      # settings of gnome.ini, and extensions
     ./setup/node.sh       # Node, pnpm and npm tools, needs fnm from install.sh
     ./setup/flatpaks.sh   # apps of flatpaks.txt
     ./setup/appimages.sh  # apps of appimages.txt, needs Gear Lever from flatpaks.sh
