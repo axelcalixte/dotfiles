@@ -1,0 +1,27 @@
+# Installed by syncthing.sh. Runs as my user, with the same paths as on the host.
+# A folder outside ~/Sync needs its own Volume line.
+[Unit]
+Description=Syncthing
+
+[Container]
+Image=docker.io/syncthing/syncthing:2
+ContainerName=syncthing
+UserNS=keep-id
+Volume=%h/.local/state/syncthing:%h/.local/state/syncthing
+Volume=%h/Sync:%h/Sync
+Environment=HOME=%h STHOMEDIR=%h/.local/state/syncthing STNOBROWSER=true
+# The image opens the web page to the whole network by default
+Environment=STGUIADDRESS=127.0.0.1:8384
+# Finds the other devices on the local network
+Network=host
+# Lets it read my files without changing their SELinux labels
+SecurityLabelDisable=true
+AutoUpdate=registry
+
+[Service]
+Restart=always
+# The first start downloads the image
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target
