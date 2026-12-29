@@ -2,14 +2,18 @@
 # Remaps the keyboard with keyd, see keyd.conf. Needs sudo, Silverblue only.
 # Only for the user who runs it, see keyd-user.sh: keyd itself stays disabled,
 # or it would start for everyone.
-# Run it again after changing keyd.conf.
+# Run it again after changing keyd.conf, or after a restart if it asks for one:
+# keyd cannot be added live while a system update is waiting.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 if ! command -v keyd >/dev/null; then
   copr=https://copr.fedorainfracloud.org/coprs/alternateved/keyd/repo/fedora-$(rpm -E %fedora)/
   curl -fsSL "$copr" | sudo tee /etc/yum.repos.d/keyd.repo >/dev/null
-  sudo rpm-ostree install -y --idempotent --apply-live keyd
+  if ! sudo rpm-ostree install -y --idempotent --apply-live keyd; then
+    echo "restart to finish installing keyd, then run this again" >&2
+    exit 1
+  fi
   sudo systemd-sysusers keyd.conf
 fi
 
