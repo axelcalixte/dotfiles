@@ -17,6 +17,7 @@ export JAVA_HOME="$HOME/.local/opt/java"
 # node
 export NPM_CONFIG_USERCONFIG="$HOME/.config/npm/npmrc"
 export NODE_REPL_HISTORY="$HOME/.local/share/node_repl_history"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 
 # nnn
 export NNN_FIFO=/tmp/nnn.fifo
@@ -26,8 +27,8 @@ export NNN_BMS='p:~/Projects/'
 export NNN_TRASH=2
 
 case ":$PATH:" in
-  *":$HOME/.local/bin:"*) ;;
-  *) export PATH="$HOME/.local/bin:$PATH" ;;
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$HOME/.local/bin:$PNPM_HOME/bin:$PATH" ;;
 esac
 
 # Login shells do not read .bashrc by themselves

@@ -26,6 +26,7 @@ n() {
 
 set -o vi
 
+command -v fnm >/dev/null 2>&1 && eval "$(fnm env --shell bash)"
 command -v fzf >/dev/null 2>&1 && eval "$(fzf --bash)"
 
 if [ -f /usr/share/git-core/contrib/completion/git-prompt.sh ]; then
