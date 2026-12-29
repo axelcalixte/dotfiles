@@ -10,6 +10,8 @@ HISTFILESIZE=20000
 shopt -s histappend
 
 alias open=xdg-open
+alias gsr-cli="flatpak run --command=gsr-cli com.dec05eba.gpu_screen_recorder"
+alias gpu-screen-recorder="flatpak run --command=gpu-screen-recorder com.dec05eba.gpu_screen_recorder"
 
 function projects {
    cd $(fd --full-path "$HOME"/Projects -d 2 | fzf)

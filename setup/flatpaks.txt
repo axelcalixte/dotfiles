@@ -1,6 +1,7 @@
 # One Flathub app per line, installed by flatpaks.sh.
 # Apps that come with Silverblue are not listed.
 app.drey.EarTag
+com.dec05eba.gpu_screen_recorder
 com.github.PintaProject.Pinta
 com.github.tchx84.Flatseal
 com.jetbrains.WebStorm
