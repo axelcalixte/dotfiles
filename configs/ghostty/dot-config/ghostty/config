@@ -1,18 +1,52 @@
-font-family = "CommitMono"
-adjust-cell-height = 30%
-adjust-cursor-height = 30%
 theme = dark:Adwaita Dark,light:Adwaita
+fullscreen = true
+font-family = CommitMono
+font-size = 14
+adjust-cell-height = +6
+shell-integration-features = ssh-terminfo
 mouse-hide-while-typing = true
-background-opacity = 1.0
-command = fish
-window-subtitle = working-directory
-window-theme = ghostty
 
-keybind = ctrl+alt+h=goto_split:left
-keybind = ctrl+alt+j=goto_split:down
-keybind = ctrl+alt+k=goto_split:up
-keybind = ctrl+alt+l=goto_split:right
-keybind = ctrl+shift+z=toggle_split_zoom
+# Unbind all keybinds that could conflict with multiplexer use.
+#
+# --- Tabs: new / close / navigate / goto ---
+# keybind = ctrl+shift+t=unbind
+# keybind = ctrl+shift+w=unbind
+# keybind = ctrl+tab=unbind
+# keybind = ctrl+shift+tab=unbind
+# keybind = ctrl+page_up=unbind
+# keybind = ctrl+page_down=unbind
+# keybind = ctrl+shift+arrow_left=unbind
+# keybind = ctrl+shift+arrow_right=unbind
+# keybind = alt+1=unbind
+# keybind = alt+digit_1=unbind
+# keybind = alt+2=unbind
+# keybind = alt+digit_2=unbind
+# keybind = alt+3=unbind
+# keybind = alt+digit_3=unbind
+# keybind = alt+4=unbind
+# keybind = alt+digit_4=unbind
+# keybind = alt+5=unbind
+# keybind = alt+digit_5=unbind
+# keybind = alt+6=unbind
+# keybind = alt+digit_6=unbind
+# keybind = alt+7=unbind
+# keybind = alt+digit_7=unbind
+# keybind = alt+8=unbind
+# keybind = alt+digit_8=unbind
+# keybind = alt+9=unbind
+# keybind = alt+digit_9=unbind
 
-# linux pkg manager managed
-auto-update = off
+# --- Splits: new / navigate / resize / zoom ---
+# keybind = ctrl+shift+o=unbind
+# keybind = ctrl+shift+e=unbind
+# keybind = super+ctrl+[=unbind
+# keybind = super+ctrl+]=unbind
+# keybind = ctrl+alt+arrow_up=unbind
+# keybind = ctrl+alt+arrow_down=unbind
+# keybind = ctrl+alt+arrow_left=unbind
+# keybind = ctrl+alt+arrow_right=unbind
+# keybind = super+ctrl+shift+arrow_up=unbind
+# keybind = super+ctrl+shift+arrow_down=unbind
+# keybind = super+ctrl+shift+arrow_left=unbind
+# keybind = super+ctrl+shift+arrow_right=unbind
+# keybind = ctrl+shift+enter=unbind
