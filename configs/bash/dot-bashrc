@@ -15,6 +15,15 @@ function projects {
    cd $(fd --full-path "$HOME"/Projects -d 2 | fzf)
 }
 
+n() {
+    export NNN_TMPFILE="${XDG_CONFIG_HOME:-$HOME/.config}/nnn/.lastd"
+    nnn -HC -a ${KITTY_LISTEN_ON:+-P p} "$@"
+    if [ -f "$NNN_TMPFILE" ]; then
+        . "$NNN_TMPFILE"
+        unlink "$NNN_TMPFILE"
+    fi
+}
+
 set -o vi
 
 

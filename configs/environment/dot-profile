@@ -15,6 +15,13 @@ export LESSHISTFILE=-
 export NPM_CONFIG_USERCONFIG="$HOME/.config/npm/npmrc"
 export NODE_REPL_HISTORY="$HOME/.local/share/node_repl_history"
 
+# nnn
+export NNN_FIFO=/tmp/nnn.fifo
+export NNN_PLUG='p:preview-tui'
+export NNN_BMS='p:~/Projects/'
+# 2 is gio trash, 1 would be trash-cli
+export NNN_TRASH=2
+
 case ":$PATH:" in
   *":$HOME/.local/bin:"*) ;;
   *) export PATH="$HOME/.local/bin:$PATH" ;;
