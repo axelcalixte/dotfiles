@@ -1,8 +1,26 @@
+# All environment variables. Read by any POSIX login shell.
 export LANG=fr_FR.utf8
+export EDITOR=nvim
 
-export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
-export MOZ_ENABLE_WAYLAND=1
-export NPM_CONFIG_USERCONFIG=${HOME}/.config/npm/npmrc
-export NODE_REPL_HISTORY=${HOME}/.local/share/node_repl_history
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_CACHE_HOME="$HOME/.cache"
 
-export PATH=${HOME}/.local/bin:${PATH}
+# bash does not create the folder of its history by itself
+mkdir -p "$XDG_CACHE_HOME/bash"
+export HISTFILE="$XDG_CACHE_HOME/bash/history"
+export LESSHISTFILE=-
+
+# node
+export NPM_CONFIG_USERCONFIG="$HOME/.config/npm/npmrc"
+export NODE_REPL_HISTORY="$HOME/.local/share/node_repl_history"
+
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+
+# Login shells do not read .bashrc by themselves
+if [ -n "$BASH_VERSION" ] && [ -f "$HOME/.bashrc" ]; then
+  . "$HOME/.bashrc"
+fi

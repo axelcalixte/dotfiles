@@ -1,0 +1,30 @@
+# Functions and shell setup. Environment variables go in .profile.
+
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
+
+HISTCONTROL=ignoreboth
+HISTSIZE=10000
+HISTFILESIZE=20000
+shopt -s histappend
+
+alias open=xdg-open
+
+function projects {
+   cd $(fd --full-path "$HOME"/Projects -d 2 | fzf)
+}
+
+set -o vi
+
+
+if [ -f /usr/share/git-core/contrib/completion/git-prompt.sh ]; then
+    . /usr/share/git-core/contrib/completion/git-prompt.sh
+    GIT_PS1_SHOWDIRTYSTATE=1
+    GIT_PS1_SHOWSTASHSTATE=1
+    GIT_PS1_SHOWUPSTREAM=auto
+    GIT_PS1_SHOWCONFLICTSTATE=yes
+    GIT_PS1_SHOWCOLORHINTS=1
+    prompt_host=${SSH_CONNECTION:+'\[\e[1;33m\]\h\[\e[0m\] '}
+    PROMPT_COMMAND+=('__git_ps1 "$prompt_host\[\e[1;36m\]\w\[\e[0m\]" "\n\[\e[1;32m\]\\$\[\e[0m\] " " (%s)"')
+fi
