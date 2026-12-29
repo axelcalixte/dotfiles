@@ -1,0 +1,11 @@
+# skip.txt has what this computer does not want from the repo, one per line:
+#
+#   programs/java
+#   scripts/save-replay.sh
+#   configs/ghostty
+#   setup/udev
+#
+# Each computer has its own, at the root of the repo. After changing it, run
+# ./link.sh: it removes the links of what is listed, and brings back the others.
+# install.sh does not install or update what is listed, status.sh shows it as skipped.
+skip.txt

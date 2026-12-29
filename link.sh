@@ -6,6 +6,7 @@
 #
 # Existing files are never overwritten: they are reported and left alone.
 # ./link.sh -n only prints what it would do.
+# What is in skip.txt is not linked, and its links are removed: see .gitignore.
 set -uo pipefail
 shopt -s nullglob
 
@@ -13,12 +14,26 @@ DOTS=$(cd "$(dirname "$0")" && pwd)
 OPT="$HOME/.local/opt"
 BIN="$HOME/.local/bin"
 dry='' skipped=0
+skip=$'\n'$(cat "$DOTS/skip.txt" 2>/dev/null)$'\n'
 [[ ${1:-} == -n ]] && dry=echo
 
 ours() { [[ $1 == "$DOTS"/* || $1 == "$OPT"/* ]]; }
 
+unwanted() {
+  local name=${1#"$DOTS"/}
+  case $1 in
+    "$OPT"/*) name=${1#"$OPT"/} name=programs/${name%%/*} ;;
+    "$DOTS"/configs/*) name=${name#configs/} name=configs/${name%%/*} ;;
+  esac
+  [[ $skip == *$'\n'"$name"$'\n'* ]]
+}
+
 link() {
   local src=$1 dest=$2
+  if unwanted "$src"; then
+    [[ -L $dest && $(readlink "$dest") == "$src" ]] && $dry unlink "$dest"
+    return
+  fi
   [[ $dest -ef $src ]] && return
   if [[ -L $dest ]] && ours "$(readlink "$dest")"; then
     :

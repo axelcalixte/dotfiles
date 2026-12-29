@@ -30,4 +30,6 @@ what this computer needs from `setup/`.
 `status.sh` also lists what is only on this computer and could be added to the repo.
 `ignore.txt` has what it must not suggest.
 
+To leave something out on one computer, list it in `skip.txt`: see `.gitignore`.
+
 `Containerfile` and `rsync-filters.txt` are kept as references.

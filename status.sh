@@ -7,6 +7,7 @@
 #
 # The last part lists what this computer has and the repo does not. To stop seeing
 # something, add it to ignore.txt. Check for passwords before adding a config.
+# What this computer does not want from the repo goes in skip.txt: see .gitignore.
 #
 # programs/, configs/ and scripts/ are found by themselves. A new script in setup/
 # needs a check_<name> function here, or it is listed with a "?". A check prints
@@ -30,6 +31,8 @@ say() {
 ok() { [[ $only_missing ]] || say "$green" ✓ "$@"; }
 no() { say "$red" ✗ "$@"; missing=1; }
 unsure() { say "$yellow" '?' "$@"; }
+skip() { [[ $only_missing ]] || say "$yellow" - "$1" "skipped"; }
+skipped() { grep -qxF -- "$1" skip.txt 2>/dev/null; }
 details() {
   local lines max=${2:-10}
   mapfile -t lines <<< "${1//"$HOME"/\~}"
@@ -229,7 +232,9 @@ fi
 title "programs"
 for script in programs/*.sh; do
   name=$(basename -s .sh "$script")
-  if [[ -f $OPT/$name/.version ]]; then
+  if skipped "programs/$name"; then
+    skip "$name"
+  elif [[ -f $OPT/$name/.version ]]; then
     ok "$name" "$(< "$OPT/$name/.version")"
   else
     no "$name" "run: ./install.sh $name"
@@ -244,16 +249,27 @@ title "configs and scripts"
 links=$(./link.sh -n 2>&1)
 if [[ $links ]]; then
   no "links" "run: ./link.sh"
-  details "$(sed -n -e 's/^skipped, //p' -e 's/^unlink /dead link: /p' \
+  details "$(sed -n -e 's/^skipped, //p' -e 's/^unlink /to remove: /p' \
     -e 's/^ln -sfn .* \([^ ]*\)$/not linked: \1/p' <<< "$links")"
 else
   ok "links" "all in place"
 fi
 
+for path in scripts/* configs/*; do
+  skipped "$path" && skip "$path"
+done
+while IFS= read -r name; do
+  [[ -e $name || -f $name.sh ]] || unsure "skip.txt" "$name is not in the repo"
+done < <(listed skip.txt 2>/dev/null)
+
 title "setup"
 for script in setup/*.sh; do
   name=$(basename -s .sh "$script")
   [[ -x $script && $name != keyd-user ]] || continue
+  if skipped "setup/$name"; then
+    skip "$name"
+    continue
+  fi
   if ! declare -F "check_$name" >/dev/null; then
     unsure "$name" "no check in status.sh"
     continue

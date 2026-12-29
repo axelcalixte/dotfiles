@@ -12,4 +12,5 @@ Each script only fills `~/.local/opt/<name>`:
 - `dot-*` has anything else that belongs in the home folder, named as in `configs/`
 
 `fetch` and `latest`, used by most scripts, are in `lib.sh`.
-To remove a program, delete its folder in `~/.local/opt` and run `./link.sh`.
+To remove a program from one computer, add it to `skip.txt` (see `.gitignore`), run
+`./link.sh`, and delete its folder in `~/.local/opt` to free the space.
