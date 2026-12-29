@@ -11,6 +11,9 @@ mkdir -p "$XDG_CACHE_HOME/bash"
 export HISTFILE="$XDG_CACHE_HOME/bash/history"
 export LESSHISTFILE=-
 
+# java
+export JAVA_HOME="$HOME/.local/opt/java"
+
 # node
 export NPM_CONFIG_USERCONFIG="$HOME/.config/npm/npmrc"
 export NODE_REPL_HISTORY="$HOME/.local/share/node_repl_history"
