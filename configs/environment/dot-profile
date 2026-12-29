@@ -20,7 +20,7 @@ export NODE_REPL_HISTORY="$HOME/.local/share/node_repl_history"
 export PNPM_HOME="$HOME/.local/share/pnpm"
 
 # chromium: everything 15% bigger
-export CHROME_EXTRA_FLAGS="--force-device-scale-factor=1.15"
+# export CHROME_EXTRA_FLAGS="--force-device-scale-factor=1.15"
 
 # nnn
 export NNN_FIFO=/tmp/nnn.fifo
