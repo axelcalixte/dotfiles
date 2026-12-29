@@ -1,0 +1,7 @@
+# Setup
+
+Things to apply to a new machine. Run each one by hand, `install.sh` never does.
+They are safe to run again.
+
+
+`gnome.ini` only goes one way: changes made in Settings are not written back to it.

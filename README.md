@@ -1,0 +1,29 @@
+# Dots
+
+My personal setup, in plain bash. Everything goes in the home folder, without
+sudo unless noted.
+
+| Folder | What happens | Result |
+|---|---|---|
+| [programs/](programs/README.md) | downloaded by `install.sh` | `~/.local/opt/<name>`, commands in `~/.local/bin` |
+| [configs/](configs/README.md) | linked by `link.sh` | `~/` and `~/.config` |
+| [scripts/](scripts/README.md) | linked by `link.sh` | `~/.local/bin` |
+| [setup/](setup/README.md) | run by hand, one by one | fonts, Node, GNOME settings, Flatpaks... |
+
+## New computer
+
+    git clone https://github.com/axelcalixte/dotfiles ~/.dots
+    cd ~/.dots
+    ./link.sh -n      # what would be linked, and what is in the way
+    ./install.sh      # programs, then links
+
+Existing files are never overwritten: delete the ones it reports, and run
+`./link.sh` again. Delete `~/.bash_profile` too. Then log out and in, and run
+what this computer needs from `setup/`.
+
+## Update
+
+    ./install.sh          # every program, or only some: ./install.sh nnn fd
+    ./setup/node.sh       # the scripts of setup/ update with a new run
+
+`Containerfile` and `rsync-filters.txt` are kept as references.

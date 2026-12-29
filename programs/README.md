@@ -1,6 +1,15 @@
 # Programs
 
-Scripts in this directory are to be run to install or update programs.
-They are run at least once and whenever I want to upgrade.
+One script per program, run through `install.sh` at the root of the repo to
+install or upgrade. They need bash, curl, tar and unzip, and never sudo.
 
-They are not scripts to be included in a shell config or called by a keybind.
+    ./install.sh          # everything
+    ./install.sh nnn fd   # only these
+
+Each script only fills `~/.local/opt/<name>`:
+
+- `bin/` has the commands, which `link.sh` links into `~/.local/bin`
+- `dot-*` has anything else that belongs in the home folder, named as in `configs/`
+
+`fetch` and `latest`, used by most scripts, are in `lib.sh`.
+To remove a program, delete its folder in `~/.local/opt` and run `./link.sh`.
