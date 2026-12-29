@@ -3,8 +3,6 @@
 [user]
 	name = Axel Calixte
 	email = axelcalixte@mailbox.org
-[push]
-	autoSetupRemote = true
 [pull]
 	rebase = true
 [merge]
@@ -22,3 +20,4 @@
 [alias]
 	pushf = push --force-with-lease
 	publish = push -u origin HEAD
+	amend = commit --amend
