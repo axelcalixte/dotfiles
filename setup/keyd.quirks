@@ -1,0 +1,6 @@
+# keyd types through a virtual keyboard. Treat it as the laptop's own, so that
+# the touchpad still ignores the palm while typing.
+[keyd]
+MatchUdevType=keyboard
+MatchName=keyd*keyboard
+AttrKeyboardIntegration=internal

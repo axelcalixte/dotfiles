@@ -12,6 +12,7 @@ They are safe to run again.
     ./setup/flatpaks.sh   # apps of flatpaks.txt
     ./setup/appimages.sh  # apps of appimages.txt, needs Gear Lever from flatpaks.sh
     ./setup/syncthing.sh  # in a container, syncs ~/Sync
+    ./setup/keyd.sh       # keyboard remapping, only for the user who runs it, needs sudo
     ./setup/udev.sh       # needs sudo, home only
     ./setup/tailscale.sh  # needs sudo, home only
 

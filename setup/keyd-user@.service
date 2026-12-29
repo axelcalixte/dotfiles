@@ -1,0 +1,12 @@
+[Unit]
+Description=Run keyd only while %i is on screen
+After=systemd-logind.service
+
+[Service]
+ExecStart=/usr/local/bin/keyd-user %i
+ExecStopPost=/usr/bin/systemctl stop keyd
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
