@@ -26,6 +26,9 @@ export NNN_BMS='p:~/Projects/'
 # 2 is gio trash, 1 would be trash-cli
 export NNN_TRASH=2
 
+# SDK extensions that Flatpak editors turn on
+export FLATPAK_ENABLE_SDK_EXT=node24,openjdk21
+
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$HOME/.local/bin:$PNPM_HOME/bin:$PATH" ;;

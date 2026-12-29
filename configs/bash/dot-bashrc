@@ -24,6 +24,20 @@ n() {
     fi
 }
 
+flatpak() {
+    if [ "$1" = install ]; then
+        case " $* " in
+            *" --user "* | *" --system "* | *" --installation"*) ;;
+            *) shift; set -- install --user "$@" ;;
+        esac
+    fi
+    command flatpak "$@"
+}
+
+vlc() {
+    flatpak run org.videolan.VLC "$@"
+}
+
 set -o vi
 
 command -v fnm >/dev/null 2>&1 && eval "$(fnm env --shell bash)"

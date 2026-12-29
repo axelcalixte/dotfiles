@@ -4,6 +4,7 @@ Things to apply to a new machine. Run each one by hand, `install.sh` never does.
 They are safe to run again.
 
     ./setup/node.sh       # Node, pnpm and npm tools, needs fnm from install.sh
+    ./setup/flatpaks.sh   # apps of flatpaks.txt
     ./setup/syncthing.sh  # in a container, syncs ~/Sync
     ./setup/tailscale.sh  # needs sudo, home only
 

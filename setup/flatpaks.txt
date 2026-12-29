@@ -1,0 +1,26 @@
+# One Flathub app per line, installed by flatpaks.sh.
+# Apps that come with Silverblue are not listed.
+app.drey.EarTag
+com.github.PintaProject.Pinta
+com.github.tchx84.Flatseal
+com.jetbrains.WebStorm
+com.obsproject.Studio
+io.mpv.Mpv
+it.mijorus.gearlever
+org.chromium.Chromium
+org.gnome.World.PikaBackup
+org.keepassxc.KeePassXC
+org.libreoffice.LibreOffice
+org.signal.Signal
+org.sqlitebrowser.sqlitebrowser
+org.telegram.desktop
+org.videolan.VLC
+page.tesk.Refine
+
+# From the old installation.bash, not installed at the moment
+# com.discordapp.Discord
+# com.nextcloud.desktopclient.nextcloud
+# com.valvesoftware.Steam
+# com.vixalien.sticky
+# org.gnome.gitlab.YaLTeR.VideoTrimmer
+# org.qbittorrent.qBittorrent
