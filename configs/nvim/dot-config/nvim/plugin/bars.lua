@@ -1,5 +1,4 @@
 vim.o.cmdheight = 0
-vim.o.showtabline = 2
 vim.o.signcolumn = "yes"
 
 --[[
@@ -44,7 +43,7 @@ local WorkDir = {
 require("heirline").setup({
     -- statusline = {...},
     -- winbar = {...},
-    tabline = WorkDir,
+    -- tabline = WorkDir,
     -- statuscolumn = {...},
 })
 

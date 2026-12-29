@@ -1,31 +1,39 @@
-vim.pack.add({
-   "https://github.com/folke/snacks.nvim",
-   "https://github.com/nvim-mini/mini.nvim",
+vim.pack.add({"https://github.com/folke/snacks.nvim"})
+
+local snacks = require("snacks")
+snacks.setup({
+   picker = {
+      layout = {
+         preset = "ivy_split"
+      }
+   }
 })
 
-local utils = require('utils')
-local m = utils.map
-m({ "n" }, '<leader>ff', function() Snacks.picker.files() end, { silent = true })
-m({ "n" }, '<leader><leader>', function() Snacks.picker.buffers() end, { silent = true })
-m({ "n" }, '<leader>fh', function() Snacks.picker.help() end, { silent = true })
-m({ "n" }, '<leader>fk', function() Snacks.picker.keymaps() end, { silent = true })
-m({ "n" }, '<leader>fg', function() Snacks.picker.grep() end, { silent = true })
-m({ "n" }, '<leader>fd', function() Snacks.picker.diagnostics_buffer() end, { silent = true })
-m({ "n" }, '<leader>fD', function() Snacks.picker.diagnostics() end, { silent = true })
-m({ "n" }, '<leader>fs', function() Snacks.picker.lsp_symbols() end, { silent = true })
-m({ "n" }, "<leader>cd", function()
-   local dir_list = utils.get_directories({ '~/Documents/projects', '~/.config' })
-   Snacks.picker.select(
-      dir_list,
-      { prompt = "Change working directory" },
-      function(choice)
-         if choice then
-            vim.cmd("cd " .. choice)
-         end
-      end)
-end, { silent = true })
+local picker = snacks.picker
+local map = vim.keymap.set
+map("n", "<leader><leader>", function() picker.smart() end)
+map("n", "<leader>fb", function() picker.buffers() end)
+map("n", "<leader>fg", function() picker.grep() end)
+map("n", "<leader>fh", function() picker.help() end)
+map("n", "<leader>fk", function() picker.keymaps() end)
+map("n", "<leader>fd", function() picker.diagnostics_buffer() end)
+map("n", "<leader>fD", function() picker.diagnostics() end)
+map("n", "<leader>fs", function() picker.lsp_symbols() end)
+map("n", "<leader>ff", function()
+   if vim.fs.root(0, ".git") == nil then
+      picker.files()
+   else
+      picker.git_files()
+   end
+end)
+map("n", "<leader>cd", function()
+   picker.projects({
+      dev = {"~/Projects"},
+      patterns = {".git", "pom.xml", "package.json"},
+      max_depth = 4,
+   })
+end)
 
-require("mini.files").setup({
-   windows = {preview = true, width_preview = 50}
-})
-m("n", "<leader>e", function() MiniFiles.open() end)
+map("n", "gO", function() picker.lsp_symbols() end)
+map("n", "grr", function() picker.lsp_references() end)
+map("n", "<c-w>D", function() picker.diagnostics() end)

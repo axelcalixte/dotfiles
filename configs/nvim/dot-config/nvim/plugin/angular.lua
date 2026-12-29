@@ -4,7 +4,7 @@ vim.pack.add({
    "https://codeberg.org/mfussenegger/nvim-lint"
 })
 
-vim.lsp.enable({"angularls", "cssls", "vtsls"})
+vim.lsp.enable({"angularls", "cssls", "html", "vtsls"})
 
 require("lint").linters_by_ft = {
      typescript = {'eslint'},

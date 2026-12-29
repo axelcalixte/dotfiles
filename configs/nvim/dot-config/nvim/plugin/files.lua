@@ -1,7 +1,9 @@
-
 vim.pack.add({
    "https://github.com/stevearc/oil.nvim",
+   { src = "https://github.com/nvim-mini/mini.nvim", version = "stable" },
 })
+
+require("mini.icons").setup({})
 
 -- Declare a global function to retrieve the current directory
 function _G.get_oil_winbar()
@@ -26,3 +28,8 @@ require("oil").setup({
 })
 
 vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
+
+require("mini.files").setup({
+   windows = { preview = true, width_preview = 50 }
+})
+vim.keymap.set("n", "<leader>e", function() MiniFiles.open() end)

@@ -5,7 +5,7 @@ vim.pack.add({
 
 require("gitsigns").setup({
    on_attach = function()
-      local map = require("utils").map
+      local map = vim.keymap.set
       local gitsigns = require "gitsigns"
       map('n', ']g', function()
          if vim.wo.diff then

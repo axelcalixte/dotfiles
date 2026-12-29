@@ -1,5 +1,4 @@
-vim.pack.add({"https://github.com/yorickpeterse/nvim-grey"})
+vim.pack.add({"https://github.com/Mofiqul/adwaita.nvim"})
 
-vim.cmd("colorscheme grey")
-
+vim.cmd("colorscheme adwaita")
 
